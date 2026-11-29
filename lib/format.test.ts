@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { formatTemperature } from './format';
+import { formatTemperature, formatVisibility } from './format';
 
 describe('formatTemperature', () => {
   it('rounds up to one decimal', () => {
@@ -24,5 +24,31 @@ describe('formatTemperature', () => {
 
   it('does not return negative zero', () => {
     expect(formatTemperature(-0.04)).toBe('0.0°C');
+  });
+});
+
+describe('formatVisibility', () => {
+  it('rounds up to one decimal', () => {
+    expect(formatVisibility(10.46)).toBe('10.5 km');
+  });
+
+  it('rounds down to one decimal', () => {
+    expect(formatVisibility(10.44)).toBe('10.4 km');
+  });
+
+  it('adds a trailing decimal to integers', () => {
+    expect(formatVisibility(10)).toBe('10.0 km');
+  });
+
+  it('formats zero', () => {
+    expect(formatVisibility(0)).toBe('0.0 km');
+  });
+
+  it('formats sub-kilometre values', () => {
+    expect(formatVisibility(0.5)).toBe('0.5 km');
+  });
+
+  it('does not return negative zero', () => {
+    expect(formatVisibility(-0.04)).toBe('0.0 km');
   });
 });
