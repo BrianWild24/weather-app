@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { formatTemperature } from './format';
+import { formatTemperature, formatUvIndex } from './format';
 
 describe('formatTemperature', () => {
   it('rounds up to one decimal', () => {
@@ -24,5 +24,27 @@ describe('formatTemperature', () => {
 
   it('does not return negative zero', () => {
     expect(formatTemperature(-0.04)).toBe('0.0°C');
+  });
+});
+
+describe('formatUvIndex', () => {
+  it('returns Low below 3', () => {
+    expect(formatUvIndex(0)).toBe('Low');
+    expect(formatUvIndex(2.9)).toBe('Low');
+  });
+
+  it('returns Moderate from 3 up to below 6', () => {
+    expect(formatUvIndex(3)).toBe('Moderate');
+    expect(formatUvIndex(5.9)).toBe('Moderate');
+  });
+
+  it('returns High from 6 up to below 8', () => {
+    expect(formatUvIndex(6)).toBe('High');
+    expect(formatUvIndex(7.9)).toBe('High');
+  });
+
+  it('returns Very high from 8 upwards', () => {
+    expect(formatUvIndex(8)).toBe('Very high');
+    expect(formatUvIndex(11)).toBe('Very high');
   });
 });
