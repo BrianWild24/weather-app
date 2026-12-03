@@ -4,6 +4,8 @@ A Next.js application that displays real-time weather information for Dallas, Te
 
 *Last updated: 2024-12-19 by Forge*
 
+Philly Green
+
 ## Features
 
 - **Real-time Weather Data**: Fetches current weather conditions for Dallas, TX using OpenWeatherMap API
